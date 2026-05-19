@@ -1,0 +1,62 @@
+{
+  "rust": [
+    {
+      "title": "Order validation",
+      "file": "src/main.rs",
+      "language": "rust",
+      "description": "Input validation with pattern matching and early returns",
+      "code": "fn validate_request(req: &CreateOrderRequest) -> Result<(), String> {\n    if req.customer_id.len() < 3 {\n        return Err(\"customer_id must be at least 3 characters\".into());\n    }\n    if req.items.is_empty() || req.items.len() > 10 {\n        return Err(\"items must have between 1 and 10 items\".into());\n    }\n    for item in &req.items {\n        if item.quantity < 1 || item.quantity > 100 {\n            return Err(\"item quantity must be between 1 and 100\".into());\n        }\n    }\n    Ok(())\n}"
+    },
+    {
+      "title": "HTTP handler - create order",
+      "file": "src/main.rs",
+      "language": "rust",
+      "description": "Async HTTP handler with JSON parsing and response serialization",
+      "code": "async fn create_order(\n    state: State<Arc<AppState>>,\n    body: Json<CreateOrderRequest>,\n) -> impl IntoResponse {\n    let req = body.0;\n    if let Err(e) = validate_request(&req) {\n        return (StatusCode::BAD_REQUEST, Json(ErrorResponse { error: e })).into_response();\n    }\n    let order = Order::new(req.customer_id, req.items, req.shipping_address);\n    state.orders.lock().unwrap().insert(order.order_id.clone(), order.clone());\n    (StatusCode::CREATED, Json(OrderResponse::from(order))).into_response()\n}"
+    },
+    {
+      "title": "In-memory order store",
+      "file": "src/main.rs",
+      "language": "rust",
+      "description": "Thread-safe order storage using Mutex<HashMap>",
+      "code": "struct AppState {\n    orders: Mutex<HashMap<String, Order>>,\n    order_counter: AtomicU64,\n}\n\nimpl AppState {\n    fn new() -> Self {\n        Self {\n            orders: Mutex::new(HashMap::new()),\n            order_counter: AtomicU64::new(0),\n        }\n    }\n}"
+    },
+    {
+      "title": "Cargo.toml dependencies",
+      "file": "Cargo.toml",
+      "language": "toml",
+      "description": "Minimal dependency set for Alpine Linux build",
+      "code": "[dependencies]\naxum = \"0.7\"\ntokio = { version = \"1\", features = [\"full\"] }\nserde = { version = \"1\", features = [\"derive\"] }\nserde_json = \"1\"\nuuid = { version = \"1\", features = [\"v4\"] }\nchrono = { version = \"0.4\", features = [\"serde\"] }\n\n[profile.release]\nopt-level = 3\nlto = true\ncodegen-units = 1\nstrip = true"
+    }
+  ],
+  "java": [
+    {
+      "title": "Order validation",
+      "file": "src/main/java/com/example/orders/service/OrderService.java",
+      "language": "java",
+      "description": "Input validation with IllegalArgumentException",
+      "code": "private void validateOrder(CreateOrderRequest request) {\n    if (request.customerId() == null || request.customerId().length() < 3) {\n        throw new IllegalArgumentException(\"customer_id must be at least 3 characters\");\n    }\n    if (request.items() == null || request.items().isEmpty() || request.items().size() > 10) {\n        throw new IllegalArgumentException(\"items must have between 1 and 10 items\");\n    }\n    for (OrderItem item : request.items()) {\n        if (item.quantity() < 1 || item.quantity() > 100) {\n            throw new IllegalArgumentException(\"item quantity must be between 1 and 100\");\n        }\n    }\n}"
+    },
+    {
+      "title": "HTTP routing with Helidon",
+      "file": "src/main/java/com/example/orders/resource/OrderResource.java",
+      "language": "java",
+      "description": "Helidon SE HTTP routing with method handlers",
+      "code": "@Override\npublic void routing(HttpRules rules) {\n    rules\n        .get(\"/health\", this::health)\n        .post(\"/api/orders\", this::createOrder)\n        .get(\"/api/orders\", this::listOrders)\n        .get(\"/api/orders/{id}\", this::getOrder)\n        .post(\"/api/orders/{id}/cancel\", this::cancelOrder)\n        .get(\"/api/stats\", this::stats);\n}"
+    },
+    {
+      "title": "Concurrent order store",
+      "file": "src/main/java/com/example/orders/service/OrderService.java",
+      "language": "java",
+      "description": "Thread-safe storage using ConcurrentHashMap and atomic counters",
+      "code": "private final ConcurrentHashMap<String, Order> orders = new ConcurrentHashMap<>();\nprivate final AtomicLong orderCounter = new AtomicLong(0);\nprivate final LongAdder totalProcessingMs = new LongAdder();\nprivate final LongAdder processedCount = new LongAdder();\n\npublic Order createOrder(CreateOrderRequest request) {\n    validateOrder(request);\n    Order order = new Order(request.customerId(), request.items(), request.shippingAddress());\n    orders.put(order.getOrderId(), order);\n    orderCounter.incrementAndGet();\n    return order;\n}"
+    },
+    {
+      "title": "Maven build configuration",
+      "file": "pom.xml",
+      "language": "xml",
+      "description": "Maven POM with Helidon dependencies and GraalVM native image support",
+      "code": "<properties>\n    <helidon.version>4.2.0</helidon.version>\n    <maven.compiler.release>21</maven.compiler.release>\n</properties>\n\n<dependencies>\n    <dependency>\n        <groupId>io.helidon.webserver</groupId>\n        <artifactId>helidon-webserver</artifactId>\n    </dependency>\n    <dependency>\n        <groupId>io.helidon.http.media</groupId>\n        <artifactId>helidon-http-media-jsonb</artifactId>\n    </dependency>\n</dependencies>"
+    }
+  ]
+}

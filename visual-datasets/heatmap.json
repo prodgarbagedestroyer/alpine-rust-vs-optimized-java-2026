@@ -1,0 +1,58 @@
+{
+  "experiment_id": "alpine-rust-vs-optimized-java-2026",
+  "timestamp": "2026-05-19T15:18:00Z",
+  "heatmap": {
+    "throughput": {
+      "title": "Throughput Heatmap (req/s)",
+      "x_axis": "Concurrency",
+      "y_axis": "Target",
+      "x_labels": [10, 50, 100, 200],
+      "y_labels": ["Rust (Alpine)", "Java (GraalVM)"],
+      "values": [
+        [115825, 164391, 168014, 164404],
+        [62524, 70775, 63638, 65249]
+      ],
+      "color_scale": "green",
+      "unit": "req/s"
+    },
+    "latency_avg": {
+      "title": "Average Latency Heatmap (ms)",
+      "x_axis": "Concurrency",
+      "y_axis": "Target",
+      "x_labels": [10, 50, 100, 200],
+      "y_labels": ["Rust (Alpine)", "Java (GraalVM)"],
+      "values": [
+        [0.71, 0.73, 1.00, 1.65],
+        [0.36, 1.16, 3.01, 4.18]
+      ],
+      "color_scale": "red",
+      "unit": "ms"
+    },
+    "latency_p99": {
+      "title": "P99 Latency Heatmap (ms)",
+      "x_axis": "Concurrency",
+      "y_axis": "Target",
+      "x_labels": [10, 50, 100, 200],
+      "y_labels": ["Rust (Alpine)", "Java (GraalVM)"],
+      "values": [
+        [19.14, 16.50, 13.02, 14.35],
+        [8.16, 13.23, 36.20, 36.34]
+      ],
+      "color_scale": "red",
+      "unit": "ms"
+    },
+    "memory": {
+      "title": "Peak Memory Heatmap (MB)",
+      "x_axis": "Concurrency",
+      "y_axis": "Target",
+      "x_labels": [10, 50, 100, 200],
+      "y_labels": ["Rust (Alpine)", "Java (GraalVM)"],
+      "values": [
+        [950, 1053, 1062, 1059],
+        [1699, 1771, 1811, 1862]
+      ],
+      "color_scale": "blue",
+      "unit": "MB"
+    }
+  }
+}

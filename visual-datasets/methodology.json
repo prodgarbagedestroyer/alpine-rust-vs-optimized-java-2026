@@ -1,0 +1,53 @@
+{
+  "experiment_id": "alpine-rust-vs-optimized-java-2026",
+  "timestamp": "2026-05-19T15:18:00Z",
+  "methodology": {
+    "benchmark_tool": "wrk 4.2.0",
+    "benchmark_command": "wrk -t4 -d10 -c<N> --latency -s post.lua http://localhost:<port>/api/orders",
+    "duration_per_run": "10 seconds",
+    "threads": 4,
+    "concurrency_levels": [10, 50, 100, 200],
+    "warmup": "None - each run starts fresh service",
+    "request_type": "POST /api/orders",
+    "request_body": {
+      "rust": {
+        "customer_id": "bench_user",
+        "items": [{"product_id": "widget", "quantity": 2, "price_cents": 1500}],
+        "shipping_address": "123 Benchmark St"
+      },
+      "java": {
+        "customerId": "bench_user",
+        "items": [{"productId": "widget", "quantity": 2, "priceCents": 1500}],
+        "shippingAddress": "123 Benchmark St"
+      }
+    },
+    "cold_start_method": "Time from process start to first successful GET /health response",
+    "memory_measurement": "ps -o rss= -p <pid> (RSS in KB)",
+    "service_config": {
+      "rust": {
+        "port_env": "PORT=3001",
+        "binary": "target/release/order-service",
+        "profile": "release (opt-level=3, LTO, strip)"
+      },
+      "java": {
+        "port_env": "PORT=3002",
+        "command": "java -XX:+UseG1GC -XX:MaxGCPauseMillis=50 -cp 'target/order-service-1.0.0.jar:target/lib/*' com.example.orders.Main",
+        "framework": "Helidon SE 4.2.0"
+      }
+    },
+    "environment": {
+      "os": "macOS 26.5 (Darwin 25.5.0)",
+      "cpu": "Apple M4 (10 cores)",
+      "ram": "24GB",
+      "rustc": "1.93.1",
+      "java": "OpenJDK 25.0.2 (GraalVM CE)"
+    },
+    "notes": [
+      "Each benchmark run starts a fresh service instance",
+      "Service is killed after each wrk run",
+      "No JVM warmup runs - measures realistic cold performance",
+      "Rust uses snake_case JSON, Java uses camelCase (framework convention)",
+      "Memory measured via RSS during active benchmark"
+    ]
+  }
+}

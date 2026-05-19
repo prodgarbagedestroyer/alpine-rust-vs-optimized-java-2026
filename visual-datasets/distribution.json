@@ -1,0 +1,110 @@
+{
+  "experiment_id": "alpine-rust-vs-optimized-java-2026",
+  "timestamp": "2026-05-19T15:18:00Z",
+  "distributions": [
+    {
+      "target": "rust-alpine",
+      "concurrency": 10,
+      "percentiles": {
+        "p50_us": 58,
+        "p75_us": 75,
+        "p90_us": 101,
+        "p99_us": 19140
+      },
+      "avg_us": 713.74,
+      "stdev_us": 6690,
+      "max_us": 118040
+    },
+    {
+      "target": "rust-alpine",
+      "concurrency": 50,
+      "percentiles": {
+        "p50_us": 247,
+        "p75_us": 335,
+        "p90_us": 459,
+        "p99_us": 16500
+      },
+      "avg_us": 726.50,
+      "stdev_us": 4460,
+      "max_us": 81190
+    },
+    {
+      "target": "rust-alpine",
+      "concurrency": 100,
+      "percentiles": {
+        "p50_us": 533,
+        "p75_us": 747,
+        "p90_us": 1000,
+        "p99_us": 13020
+      },
+      "avg_us": 1000,
+      "stdev_us": 4570,
+      "max_us": 86450
+    },
+    {
+      "target": "rust-alpine",
+      "concurrency": 200,
+      "percentiles": {
+        "p50_us": 1080,
+        "p75_us": 1620,
+        "p90_us": 2270,
+        "p99_us": 14350
+      },
+      "avg_us": 1650,
+      "stdev_us": 4680,
+      "max_us": 88500
+    },
+    {
+      "target": "java-graalvm",
+      "concurrency": 10,
+      "percentiles": {
+        "p50_us": 107,
+        "p75_us": 137,
+        "p90_us": 209,
+        "p99_us": 8160
+      },
+      "avg_us": 360.78,
+      "stdev_us": 1750,
+      "max_us": 32770
+    },
+    {
+      "target": "java-graalvm",
+      "concurrency": 50,
+      "percentiles": {
+        "p50_us": 552,
+        "p75_us": 696,
+        "p90_us": 1420,
+        "p99_us": 13230
+      },
+      "avg_us": 1160,
+      "stdev_us": 2920,
+      "max_us": 71370
+    },
+    {
+      "target": "java-graalvm",
+      "concurrency": 100,
+      "percentiles": {
+        "p50_us": 1240,
+        "p75_us": 1820,
+        "p90_us": 5080,
+        "p99_us": 36200
+      },
+      "avg_us": 3010,
+      "stdev_us": 6810,
+      "max_us": 127170
+    },
+    {
+      "target": "java-graalvm",
+      "concurrency": 200,
+      "percentiles": {
+        "p50_us": 2420,
+        "p75_us": 3410,
+        "p90_us": 6490,
+        "p99_us": 36340
+      },
+      "avg_us": 4180,
+      "stdev_us": 7740,
+      "max_us": 201460
+    }
+  ]
+}

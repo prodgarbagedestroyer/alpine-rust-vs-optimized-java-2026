@@ -1,0 +1,21 @@
+{
+  "os": "macOS 26.5",
+  "os_kernel": "25.5.0",
+  "cpu": "Apple M4",
+  "cpu_cores": 10,
+  "ram_bytes": 25769803776,
+  "ram_gb": 24.0,
+  "hostname": "Mac",
+  "timestamp": "2026-05-19T15:12:57Z",
+  "toolchains": {
+    "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
+    "java": "openjdk version \"25.0.2\" 2026-01-20",
+    "graalvm_home": "/opt/homebrew/opt/graalvm",
+    "maven": "Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)",
+    "wrk": "wrk 4.2.0 [kqueue] Copyright (C) 2012 Will Glozer"
+  },
+  "benchmark_tool": "wrk 4.2.0",
+  "benchmark_duration_s": 10,
+  "benchmark_threads": 4,
+  "concurrency_levels": [10, 50, 100, 200]
+}

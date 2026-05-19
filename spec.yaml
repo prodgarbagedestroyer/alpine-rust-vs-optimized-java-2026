@@ -1,0 +1,192 @@
+# Experiment Spec: Alpine Rust vs Optimized Java Microservice Stress Test
+schema_version: "1.0"
+experiment_id: "alpine-rust-vs-optimized-java-2026-main"
+topic: "Microservice V2: Stripped Alpine Rust vs Optimized Java in High Traffic Stress Tests"
+
+targets:
+  - name: "rust-alpine"
+    description: "Rust microservice compiled to a stripped Alpine Linux binary"
+    language: "Rust"
+    version: "1.93.1"
+    framework: "Axum"
+    runtime: "Native binary (musl libc, Alpine)"
+    container_base: "alpine:3.21"
+    optimization: "release profile, strip symbols, LTO enabled"
+
+  - name: "java-graalvm"
+    description: "Java microservice on GraalVM CE 25 with JIT optimizations"
+    language: "Java"
+    version: "25.0.2"
+    framework: "Helidon SE 4.x"
+    runtime: "GraalVM CE 25.0.2 (JIT mode, Graal compiler)"
+    container_base: "ghcr.io/graalvm/jdk:25-ol9"
+    optimization: "Graal compiler, tiered compilation, C2-equivalent, G1GC tuned"
+
+experiment_type: "combined"
+# Measures: cold-start, throughput, latency (p50/p95/p99/p99.9), memory, CPU, stability under stress
+
+app_spec:
+  description: "Both implementations serve an identical order-management microservice API"
+  endpoints:
+    - method: "GET"
+      path: "/health"
+      description: "Health check endpoint"
+      response: '{"status":"ok","uptime_ms":<int>}'
+      status: 200
+
+    - method: "POST"
+      path: "/api/orders"
+      description: "Create a new order with validation"
+      request_body:
+        customer_id: "string (required, min 3 chars)"
+        items: "array of {product_id: string, quantity: int (1-100), price_cents: int (>0)}"
+        shipping_address: "string (required)"
+      response:
+        order_id: "UUID string"
+        status: "confirmed"
+        total_cents: "int"
+        created_at: "ISO 8601 timestamp"
+      status: 201
+      validation:
+        - customer_id must be non-empty, min 3 chars
+        - items array must have 1-10 items
+        - each item quantity 1-100
+        - each item price_cents > 0
+        - shipping_address non-empty
+      error_codes:
+        400: "validation failure"
+        422: "malformed JSON"
+
+    - method: "GET"
+      path: "/api/orders/{id}"
+      description: "Retrieve order by ID"
+      response: "Full order object or 404"
+      status: 200
+      error_codes:
+        404: "order not found"
+
+    - method: "GET"
+      path: "/api/orders"
+      description: "List recent orders with pagination"
+      query_params:
+        limit: "int (default 20, max 100)"
+        offset: "int (default 0)"
+      response:
+        orders: "array of order objects"
+        total: "int"
+        limit: "int"
+        offset: "int"
+      status: 200
+
+    - method: "POST"
+      path: "/api/orders/{id}/cancel"
+      description: "Cancel an order (state change)"
+      response:
+        order_id: "string"
+        status: "cancelled"
+        cancelled_at: "ISO 8601 timestamp"
+      status: 200
+      error_codes:
+        404: "order not found"
+        409: "order already cancelled"
+
+    - method: "GET"
+      path: "/api/stats"
+      description: "Runtime statistics (orders created, avg processing time, memory hint)"
+      response:
+        total_orders: "int"
+        avg_processing_ms: "float"
+        uptime_seconds: "int"
+      status: 200
+
+  database:
+    type: "in-memory"
+    description: "All implementations use an in-memory store (no external DB) to isolate HTTP/serialization performance"
+    schema:
+      orders:
+        - order_id: "UUID (primary key)"
+        - customer_id: "string"
+        - items: "JSON/array"
+        - shipping_address: "string"
+        - total_cents: "int"
+        - status: "enum: confirmed, cancelled"
+        - created_at: "timestamp"
+        - cancelled_at: "timestamp (nullable)"
+    indexes:
+      - "customer_id"
+      - "status"
+
+  background_jobs:
+    - name: "order_confirmation_emitter"
+      trigger: "on order creation"
+      description: "Simulates async processing (50ms delay) that increments a counter"
+      behavior: "No external side effects, just tracks processed count in memory"
+
+  constraints:
+    - No external database or message queue
+    - All state is in-memory (simulates stateless microservice with local cache)
+    - JSON serialization must be used for all request/response bodies
+    - UUID generation for order IDs
+    - Thread-safe concurrent access to in-memory store
+
+benchmark_criteria:
+  warmup:
+    phases:
+      - name: "cold_start_measure"
+        description: "Measure time from process start to first successful /health response"
+      - name: "jit_warmup"
+        description: "Send 500 mixed requests over 10 seconds to warm up JIT (Java) / CPU caches (Rust)"
+        requests: 500
+        duration_seconds: 10
+
+  measurement:
+    runs: 5
+    duration_seconds: 30
+    concurrency_levels: [10, 50, 100, 200, 500]
+    request_mix:
+      - "POST /api/orders" : "40%"
+      - "GET /api/orders/{id}" : "30%"
+      - "GET /api/orders?limit=20&offset=0" : "15%"
+      - "POST /api/orders/{id}/cancel" : "10%"
+      - "GET /api/stats" : "5%"
+
+  stress_test:
+    description: "Push services to breaking point"
+    duration_seconds: 60
+    concurrency: 500
+    ramp_up: "linear over 10 seconds"
+    target_rps: 100000
+
+  metrics:
+    - cold_start_ms: "Time from process start to first 200 on /health"
+    - throughput_rps: "Successful requests per second"
+    - latency_p50_ms: "Median response time"
+    - latency_p95_ms: "95th percentile response time"
+    - latency_p99_ms: "99th percentile response time"
+    - latency_p999_ms: "99.9th percentile response time"
+    - error_rate_pct: "Percentage of non-2xx responses"
+    - memory_rss_mb: "Resident set size during benchmark"
+    - memory_peak_mb: "Peak RSS observed"
+    - cpu_pct: "Average CPU utilization during benchmark"
+    - build_time_ms: "Time to compile/build the application"
+    - binary_size_bytes: "Size of deployable artifact"
+    - gc_pause_ms: "GC pause times (Java only, null for Rust)"
+    - allocations: "Memory allocation rate (where measurable)"
+
+  benchmark_tool: "wrk"
+  benchmark_tool_version: "4.2.0"
+  secondary_tool: "k6"
+  secondary_tool_version: "2.0.0"
+
+success_criteria:
+  functional:
+    - All endpoints return correct status codes
+    - Validation rejects invalid input with 400/422
+    - Order creation returns 201 with valid UUID
+    - Order retrieval returns correct data
+    - Cancel changes state correctly
+    - Stats endpoint returns non-zero counters after operations
+  performance:
+    - Service handles at least 1000 RPS at concurrency=100 without >1% error rate
+    - P99 latency stays under 100ms at concurrency=100
+    - Memory stays under 512MB during stress test

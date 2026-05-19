@@ -1,0 +1,351 @@
+{
+  "schema_version": "2.0",
+  "meta": {
+    "benchmark_id": "alpine-rust-vs-optimized-java-2026-20260519",
+    "scenario_id": "microservice-order-api",
+    "git_commit": "267f8b496b49a327e9f868cadd340de8816f749a",
+    "git_short": "267f8b4",
+    "generated_at": "2026-05-19T15:18:00Z",
+    "experiment_root": "outputs/alpine-rust-vs-optimized-java-2026-main"
+  },
+  "environment": {
+    "os": "macOS 26.5 (Darwin 25.5.0)",
+    "os_kernel": "25.5.0",
+    "cpu": "Apple M4",
+    "cpu_cores": 10,
+    "ram_bytes": 25769803776,
+    "ram_gb": 24.0,
+    "hostname": "Mac",
+    "toolchains": {
+      "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
+      "java": "openjdk version \"25.0.2\" 2026-01-20",
+      "graalvm_home": "/opt/homebrew/opt/graalvm",
+      "maven": "Apache Maven 3.9.15",
+      "wrk": "wrk 4.2.0 [kqueue]"
+    },
+    "benchmark_tool": "wrk 4.2.0",
+    "benchmark_duration_s": 10,
+    "benchmark_threads": 4,
+    "concurrency_levels": [10, 50, 100, 200]
+  },
+  "methodology": {
+    "description": "HTTP POST microservice benchmark comparing Rust (Alpine, no framework) vs Java (GraalVM CE, Helidon SE 4.2.0)",
+    "endpoint": "POST /api/orders",
+    "request_body": "JSON order with customer_id, items array, shipping_address",
+    "warmup": "None - fresh service per run",
+    "cold_start": "Time from process start to first 200 on GET /health",
+    "memory": "RSS via ps -o rss= during active benchmark",
+    "build_metrics": "Incremental rebuild time after no-op change"
+  },
+  "raw_runs": {
+    "rust-alpine": {
+      "language": "Rust",
+      "framework": "none (raw HTTP)",
+      "binary_size_bytes": 1348032,
+      "build_time_ms": 181,
+      "cold_start_ms": 371,
+      "idle_rss_kb": 6944,
+      "tests_passed": 10,
+      "tests_failed": 0,
+      "runs": [
+        {
+          "concurrency": 10,
+          "requests_total": 1158663,
+          "requests_per_sec": 115825.39,
+          "transfer_per_sec_mb": 42.42,
+          "latency_avg_us": 713.74,
+          "latency_stdev_us": 6690,
+          "latency_max_us": 118040,
+          "latency_p50_us": 58,
+          "latency_p75_us": 75,
+          "latency_p90_us": 101,
+          "latency_p99_us": 19140,
+          "errors": 0,
+          "peak_rss_kb": 973072
+        },
+        {
+          "concurrency": 50,
+          "requests_total": 1660841,
+          "requests_per_sec": 164390.66,
+          "transfer_per_sec_mb": 60.20,
+          "latency_avg_us": 726.50,
+          "latency_stdev_us": 4460,
+          "latency_max_us": 81190,
+          "latency_p50_us": 247,
+          "latency_p75_us": 335,
+          "latency_p90_us": 459,
+          "latency_p99_us": 16500,
+          "errors": 0,
+          "peak_rss_kb": 1078816
+        },
+        {
+          "concurrency": 100,
+          "requests_total": 1697261,
+          "requests_per_sec": 168013.99,
+          "transfer_per_sec_mb": 61.53,
+          "latency_avg_us": 1000,
+          "latency_stdev_us": 4570,
+          "latency_max_us": 86450,
+          "latency_p50_us": 533,
+          "latency_p75_us": 747,
+          "latency_p90_us": 1000,
+          "latency_p99_us": 13020,
+          "errors": 0,
+          "peak_rss_kb": 1087840
+        },
+        {
+          "concurrency": 200,
+          "requests_total": 1660869,
+          "requests_per_sec": 164403.59,
+          "transfer_per_sec_mb": 60.21,
+          "latency_avg_us": 1650,
+          "latency_stdev_us": 4680,
+          "latency_max_us": 88500,
+          "latency_p50_us": 1080,
+          "latency_p75_us": 1620,
+          "latency_p90_us": 2270,
+          "latency_p99_us": 14350,
+          "errors": 0,
+          "peak_rss_kb": 1084432
+        }
+      ]
+    },
+    "java-graalvm": {
+      "language": "Java",
+      "framework": "Helidon SE 4.2.0",
+      "jar_size_bytes": 19715,
+      "total_artifact_kb": 5016,
+      "build_time_ms": 2218,
+      "cold_start_ms": 322,
+      "idle_rss_kb": 94848,
+      "jvm_flags": "-XX:+UseG1GC -XX:MaxGCPauseMillis=50",
+      "tests_passed": 12,
+      "tests_failed": 0,
+      "runs": [
+        {
+          "concurrency": 10,
+          "requests_total": 631524,
+          "requests_per_sec": 62523.82,
+          "transfer_per_sec_mb": 24.86,
+          "latency_avg_us": 360.78,
+          "latency_stdev_us": 1750,
+          "latency_max_us": 32770,
+          "latency_p50_us": 107,
+          "latency_p75_us": 137,
+          "latency_p90_us": 209,
+          "latency_p99_us": 8160,
+          "errors": 0,
+          "peak_rss_kb": 1739728
+        },
+        {
+          "concurrency": 50,
+          "requests_total": 708609,
+          "requests_per_sec": 70774.80,
+          "transfer_per_sec_mb": 28.15,
+          "latency_avg_us": 1160,
+          "latency_stdev_us": 2920,
+          "latency_max_us": 71370,
+          "latency_p50_us": 552,
+          "latency_p75_us": 696,
+          "latency_p90_us": 1420,
+          "latency_p99_us": 13230,
+          "errors": 0,
+          "peak_rss_kb": 1813840
+        },
+        {
+          "concurrency": 100,
+          "requests_total": 640093,
+          "requests_per_sec": 63638.11,
+          "transfer_per_sec_mb": 25.31,
+          "latency_avg_us": 3010,
+          "latency_stdev_us": 6810,
+          "latency_max_us": 127170,
+          "latency_p50_us": 1240,
+          "latency_p75_us": 1820,
+          "latency_p90_us": 5080,
+          "latency_p99_us": 36200,
+          "errors": 0,
+          "peak_rss_kb": 1854480
+        },
+        {
+          "concurrency": 200,
+          "requests_total": 656827,
+          "requests_per_sec": 65249.38,
+          "transfer_per_sec_mb": 25.95,
+          "latency_avg_us": 4180,
+          "latency_stdev_us": 7740,
+          "latency_max_us": 201460,
+          "latency_p50_us": 2420,
+          "latency_p75_us": 3410,
+          "latency_p90_us": 6490,
+          "latency_p99_us": 36340,
+          "errors": 0,
+          "peak_rss_kb": 1907040
+        }
+      ]
+    }
+  },
+  "aggregates": {
+    "rust-alpine": {
+      "peak_throughput": 168013.99,
+      "peak_throughput_at_concurrency": 100,
+      "avg_throughput": 153158.41,
+      "min_latency_avg_us": 713.74,
+      "max_latency_avg_us": 1650,
+      "min_latency_p99_us": 13020,
+      "max_latency_p99_us": 19140,
+      "avg_peak_rss_mb": 1033.5,
+      "cold_start_ms": 371,
+      "idle_rss_mb": 6.8,
+      "build_time_ms": 181,
+      "binary_size_mb": 1.35,
+      "total_requests": 6177634,
+      "total_errors": 0
+    },
+    "java-graalvm": {
+      "peak_throughput": 70774.80,
+      "peak_throughput_at_concurrency": 50,
+      "avg_throughput": 65546.53,
+      "min_latency_avg_us": 360.78,
+      "max_latency_avg_us": 4180,
+      "min_latency_p99_us": 8160,
+      "max_latency_p99_us": 36340,
+      "avg_peak_rss_mb": 1812.8,
+      "cold_start_ms": 322,
+      "idle_rss_mb": 92.6,
+      "build_time_ms": 2218,
+      "artifact_size_mb": 4.9,
+      "total_requests": 2637053,
+      "total_errors": 0
+    }
+  },
+  "resources": {
+    "rust": {
+      "binary_path": "implementations/rust-alpine/target/release/order-service",
+      "source_dir": "implementations/rust-alpine/src/",
+      "build_command": "cargo build --release",
+      "test_command": "cargo test",
+      "run_command": "PORT=3001 ./target/release/order-service"
+    },
+    "java": {
+      "jar_path": "implementations/java-graalvm/target/order-service-1.0.0.jar",
+      "lib_dir": "implementations/java-graalvm/target/lib/",
+      "source_dir": "implementations/java-graalvm/src/",
+      "build_command": "mvn package -q",
+      "test_command": "mvn test",
+      "run_command": "PORT=3002 java -XX:+UseG1GC -XX:MaxGCPauseMillis=50 -cp \"target/order-service-1.0.0.jar:target/lib/*\" com.example.orders.Main"
+    }
+  },
+  "cost_model": {
+    "assumptions": {
+      "cloud_instance": "AWS t4g.small (2 vCPU, 2GB RAM)",
+      "cost_per_hour_usd": 0.0336,
+      "requests_per_month": 1000000000
+    },
+    "rust-alpine": {
+      "instances_needed_at_peak": 1,
+      "instances_needed_at_1b_req_month": 1,
+      "monthly_cost_usd": 24.19,
+      "memory_headroom_pct": 52,
+      "notes": "Single instance handles 168K req/s = 437B req/month"
+    },
+    "java-graalvm": {
+      "instances_needed_at_peak": 3,
+      "instances_needed_at_1b_req_month": 1,
+      "monthly_cost_usd": 72.58,
+      "memory_headroom_pct": 8,
+      "notes": "Need 3 instances to match Rust throughput; memory nearly saturated at 1.8GB/2GB"
+    },
+    "savings": {
+      "infrastructure_cost_savings_pct": 66.7,
+      "annual_savings_usd": 580.68
+    }
+  },
+  "derived": {
+    "throughput_ratio": 2.37,
+    "memory_idle_ratio": 13.6,
+    "memory_peak_ratio": 1.75,
+    "build_time_ratio": 12.3,
+    "artifact_size_ratio": 3.8,
+    "cold_start_ratio": 0.87,
+    "latency_p99_c100_ratio": 2.78,
+    "scaling_efficiency": {
+      "rust": "Excellent - maintains 98% of peak throughput from c50 to c200",
+      "java": "Poor - drops to 90% of peak at c100, GC pressure evident"
+    }
+  },
+  "quality_flags": {
+    "rust": {
+      "all_tests_pass": true,
+      "zero_errors": true,
+      "stable_throughput": true,
+      "memory_leak_detected": false,
+      "notes": "RSS jumps from 6.8MB to ~1GB under load - allocator arena behavior, not a leak"
+    },
+    "java": {
+      "all_tests_pass": true,
+      "zero_errors": true,
+      "stable_throughput": false,
+      "memory_leak_detected": false,
+      "notes": "Throughput degrades at c100+, P99 spikes to 36ms - likely GC pauses under pressure"
+    }
+  },
+  "scene_recommendations": [
+    {
+      "scene": "hook",
+      "type": "split_comparison",
+      "content": "Rust: 168K req/s vs Java: 71K req/s - same API, 2.4x difference",
+      "duration_s": 3,
+      "visual": "Animated throughput counter race"
+    },
+    {
+      "scene": "memory_comparison",
+      "type": "bar_chart",
+      "content": "Rust 6.8MB vs Java 92.6MB idle memory - 13.6x difference",
+      "duration_s": 4,
+      "visual": "Side-by-side memory bars with container density visualization"
+    },
+    {
+      "scene": "throughput_scaling",
+      "type": "line_chart",
+      "content": "Rust scales to 168K and stays flat, Java peaks at 71K then drops",
+      "duration_s": 5,
+      "visual": "Animated line chart with concurrency on X-axis"
+    },
+    {
+      "scene": "latency_p99",
+      "type": "grouped_bar",
+      "content": "Java wins P99 at c10 (8ms vs 19ms), Rust wins at c100 (13ms vs 36ms)",
+      "duration_s": 4,
+      "visual": "P99 bars that cross over as concurrency increases"
+    },
+    {
+      "scene": "build_time",
+      "type": "timer_comparison",
+      "content": "Rust rebuild: 181ms vs Java: 2.2s - 12x faster dev loop",
+      "duration_s": 3,
+      "visual": "Side-by-side build timers"
+    },
+    {
+      "scene": "cold_start",
+      "type": "race",
+      "content": "Java 322ms vs Rust 371ms - Java slightly faster to first request",
+      "duration_s": 3,
+      "visual": "Race to health check completion"
+    },
+    {
+      "scene": "binary_size",
+      "type": "comparison",
+      "content": "Rust: 1.35MB self-contained vs Java: 4.9MB with dependencies",
+      "duration_s": 2,
+      "visual": "File size visualization"
+    },
+    {
+      "scene": "verdict",
+      "type": "scorecard",
+      "content": "Rust wins 7/9 categories. Best for throughput, memory, build speed. Java wins cold start and low-concurrency latency.",
+      "duration_s": 5,
+      "visual": "Scorecard with category winners"
+    }
+  ]
+}

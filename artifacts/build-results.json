@@ -1,0 +1,25 @@
+{
+  "rust": {
+    "target": "rust-alpine",
+    "binary_size_bytes": 1348032,
+    "binary_size_human": "1.35MB",
+    "build_time_ms": 181,
+    "build_command": "cargo build --release",
+    "toolchain": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
+    "profile": "release",
+    "stripped": true
+  },
+  "java": {
+    "target": "java-graalvm",
+    "jar_size_bytes": 19715,
+    "jar_size_human": "19.3KB",
+    "lib_size_kb": 4888,
+    "lib_size_human": "4.8MB",
+    "total_size_kb": 5016,
+    "total_size_human": "4.9MB",
+    "build_time_ms": 2218,
+    "build_command": "mvn package -q",
+    "toolchain": "openjdk 25.0.2, Maven 3.9.15",
+    "jvm_flags": "-XX:+UseG1GC -XX:MaxGCPauseMillis=50"
+  }
+}

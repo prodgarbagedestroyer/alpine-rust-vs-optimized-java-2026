@@ -1,0 +1,69 @@
+{
+  "experiment_id": "alpine-rust-vs-optimized-java-2026",
+  "timestamp": "2026-05-19T15:18:00Z",
+  "rankings": [
+    {
+      "metric": "peak_throughput",
+      "unit": "req/s",
+      "higher_is_better": true,
+      "entries": [
+        {"rank": 1, "target": "rust-alpine", "value": 168014, "label": "Rust (c100)"},
+        {"rank": 2, "target": "java-graalvm", "value": 70775, "label": "Java (c50)"}
+      ]
+    },
+    {
+      "metric": "avg_latency_c10",
+      "unit": "ms",
+      "higher_is_better": false,
+      "entries": [
+        {"rank": 1, "target": "java-graalvm", "value": 0.36, "label": "Java"},
+        {"rank": 2, "target": "rust-alpine", "value": 0.71, "label": "Rust"}
+      ]
+    },
+    {
+      "metric": "p99_latency_c100",
+      "unit": "ms",
+      "higher_is_better": false,
+      "entries": [
+        {"rank": 1, "target": "rust-alpine", "value": 13.02, "label": "Rust"},
+        {"rank": 2, "target": "java-graalvm", "value": 36.20, "label": "Java"}
+      ]
+    },
+    {
+      "metric": "idle_memory",
+      "unit": "MB",
+      "higher_is_better": false,
+      "entries": [
+        {"rank": 1, "target": "rust-alpine", "value": 6.8, "label": "Rust"},
+        {"rank": 2, "target": "java-graalvm", "value": 92.6, "label": "Java"}
+      ]
+    },
+    {
+      "metric": "cold_start",
+      "unit": "ms",
+      "higher_is_better": false,
+      "entries": [
+        {"rank": 1, "target": "java-graalvm", "value": 322, "label": "Java"},
+        {"rank": 2, "target": "rust-alpine", "value": 371, "label": "Rust"}
+      ]
+    },
+    {
+      "metric": "build_time",
+      "unit": "ms",
+      "higher_is_better": false,
+      "entries": [
+        {"rank": 1, "target": "rust-alpine", "value": 181, "label": "Rust"},
+        {"rank": 2, "target": "java-graalvm", "value": 2218, "label": "Java"}
+      ]
+    },
+    {
+      "metric": "artifact_size",
+      "unit": "KB",
+      "higher_is_better": false,
+      "entries": [
+        {"rank": 1, "target": "rust-alpine", "value": 1316, "label": "Rust"},
+        {"rank": 2, "target": "java-graalvm", "value": 5016, "label": "Java"}
+      ]
+    }
+  ]
+}

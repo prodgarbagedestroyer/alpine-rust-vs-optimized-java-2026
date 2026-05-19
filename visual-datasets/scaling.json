@@ -1,0 +1,38 @@
+{
+  "experiment_id": "alpine-rust-vs-optimized-java-2026",
+  "timestamp": "2026-05-19T15:18:00Z",
+  "scaling": {
+    "rust-alpine": {
+      "concurrency_levels": [10, 50, 100, 200],
+      "throughput": [115825, 164391, 168014, 164404],
+      "latency_avg_ms": [0.71, 0.73, 1.00, 1.65],
+      "latency_p50_us": [58, 247, 533, 1080],
+      "latency_p99_ms": [19.14, 16.50, 13.02, 14.35],
+      "peak_rss_mb": [950, 1053, 1062, 1059],
+      "transfer_mb_s": [42.42, 60.20, 61.53, 60.21]
+    },
+    "java-graalvm": {
+      "concurrency_levels": [10, 50, 100, 200],
+      "throughput": [62524, 70775, 63638, 65249],
+      "latency_avg_ms": [0.36, 1.16, 3.01, 4.18],
+      "latency_p50_us": [107, 552, 1240, 2420],
+      "latency_p99_ms": [8.16, 13.23, 36.20, 36.34],
+      "peak_rss_mb": [1699, 1771, 1811, 1862],
+      "transfer_mb_s": [24.86, 28.15, 25.31, 25.95]
+    }
+  },
+  "scaling_factors": {
+    "rust": {
+      "throughput_c10_to_peak": 1.45,
+      "throughput_c100_to_c200": 0.98,
+      "latency_c10_to_c200": 2.32,
+      "memory_idle_to_peak": 155.7
+    },
+    "java": {
+      "throughput_c10_to_peak": 1.13,
+      "throughput_c50_to_c200": 0.92,
+      "latency_c10_to_c200": 11.61,
+      "memory_idle_to_peak": 20.1
+    }
+  }
+}

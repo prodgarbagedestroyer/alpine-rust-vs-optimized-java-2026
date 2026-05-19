@@ -1,0 +1,90 @@
+{
+  "experiment_id": "alpine-rust-vs-optimized-java-2026",
+  "timestamp": "2026-05-19T15:18:00Z",
+  "title": "Decision Matrix: Alpine Rust vs Optimized Java",
+  "criteria": [
+    {
+      "name": "Peak Throughput",
+      "weight": 0.20,
+      "rust_score": 10,
+      "java_score": 4,
+      "note": "Rust: 168K req/s, Java: 71K req/s"
+    },
+    {
+      "name": "Latency (P99 at scale)",
+      "weight": 0.15,
+      "rust_score": 9,
+      "java_score": 5,
+      "note": "Rust stable at 13ms, Java degrades to 36ms"
+    },
+    {
+      "name": "Memory Efficiency",
+      "weight": 0.15,
+      "rust_score": 10,
+      "java_score": 2,
+      "note": "Rust: 6.8MB idle, Java: 92.6MB idle"
+    },
+    {
+      "name": "Cold Start",
+      "weight": 0.10,
+      "rust_score": 7,
+      "java_score": 8,
+      "note": "Rust: 371ms, Java: 322ms (marginal difference)"
+    },
+    {
+      "name": "Build Speed",
+      "weight": 0.10,
+      "rust_score": 10,
+      "java_score": 3,
+      "note": "Rust: 181ms, Java: 2218ms"
+    },
+    {
+      "name": "Artifact Size",
+      "weight": 0.05,
+      "rust_score": 9,
+      "java_score": 5,
+      "note": "Rust: 1.3MB, Java: 4.9MB"
+    },
+    {
+      "name": "Ecosystem Maturity",
+      "weight": 0.10,
+      "rust_score": 6,
+      "java_score": 10,
+      "note": "Java has decades of libraries and tooling"
+    },
+    {
+      "name": "Developer Familiarity",
+      "weight": 0.10,
+      "rust_score": 5,
+      "java_score": 9,
+      "note": "Java has larger talent pool"
+    },
+    {
+      "name": "Scaling Stability",
+      "weight": 0.05,
+      "rust_score": 10,
+      "java_score": 6,
+      "note": "Rust throughput stable, Java degrades at high concurrency"
+    }
+  ],
+  "weighted_scores": {
+    "rust-alpine": 8.75,
+    "java-graalvm": 5.65
+  },
+  "recommendation": {
+    "choose_rust_when": [
+      "Maximum throughput is critical",
+      "Container density matters (cost per instance)",
+      "Serverless / scale-to-zero deployments",
+      "Team has Rust expertise or willingness to learn",
+      "Binary size and deployment simplicity matter"
+    ],
+    "choose_java_when": [
+      "Team has deep Java expertise",
+      "Ecosystem libraries are required",
+      "Low-concurrency, latency-sensitive service",
+      "Enterprise compliance requirements favor Java",
+      "Existing Java infrastructure and tooling"
+    ]
+  }
+}

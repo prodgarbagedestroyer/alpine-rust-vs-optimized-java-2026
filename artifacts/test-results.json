@@ -1,0 +1,32 @@
+{
+  "rust": {
+    "target": "rust-alpine",
+    "framework": "no framework (raw TCP/HTTP)",
+    "tests_run": 10,
+    "tests_passed": 10,
+    "tests_failed": 0,
+    "tests_ignored": 0,
+    "test_duration_s": 0.10,
+    "test_command": "cargo test",
+    "test_cases": [
+      "test_create_order_validation_short_customer_id",
+      "test_get_order_not_found",
+      "test_create_and_get_order",
+      "test_cancel_order",
+      "test_cancel_already_cancelled",
+      "test_list_orders",
+      "test_stats_endpoint"
+    ]
+  },
+  "java": {
+    "target": "java-graalvm",
+    "framework": "Helidon SE 4.2.0",
+    "tests_run": 12,
+    "tests_passed": 12,
+    "tests_failed": 0,
+    "tests_ignored": 0,
+    "test_duration_s": 0.043,
+    "test_command": "mvn test",
+    "test_class": "com.example.orders.OrderServiceTest"
+  }
+}

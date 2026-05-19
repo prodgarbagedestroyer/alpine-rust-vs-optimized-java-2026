@@ -1,0 +1,121 @@
+{
+  "throughput_comparison": {
+    "title": "Requests/sec by Concurrency",
+    "type": "grouped_bar",
+    "x_labels": ["10", "50", "100", "200"],
+    "datasets": [
+      {
+        "label": "Rust (Alpine)",
+        "data": [115825, 164391, 168014, 164404],
+        "color": "#DEA584"
+      },
+      {
+        "label": "Java (GraalVM)",
+        "data": [62524, 70775, 63638, 65249],
+        "color": "#E76F00"
+      }
+    ]
+  },
+  "latency_avg_comparison": {
+    "title": "Average Latency (ms) by Concurrency",
+    "type": "grouped_bar",
+    "x_labels": ["10", "50", "100", "200"],
+    "datasets": [
+      {
+        "label": "Rust (Alpine)",
+        "data": [0.71, 0.73, 1.00, 1.65],
+        "color": "#DEA584"
+      },
+      {
+        "label": "Java (GraalVM)",
+        "data": [0.36, 1.16, 3.01, 4.18],
+        "color": "#E76F00"
+      }
+    ]
+  },
+  "latency_p99_comparison": {
+    "title": "P99 Latency (ms) by Concurrency",
+    "type": "grouped_bar",
+    "x_labels": ["10", "50", "100", "200"],
+    "datasets": [
+      {
+        "label": "Rust (Alpine)",
+        "data": [19.14, 16.50, 13.02, 14.35],
+        "color": "#DEA584"
+      },
+      {
+        "label": "Java (GraalVM)",
+        "data": [8.16, 13.23, 36.20, 36.34],
+        "color": "#E76F00"
+      }
+    ]
+  },
+  "memory_comparison": {
+    "title": "Peak Memory (MB) by Concurrency",
+    "type": "grouped_bar",
+    "x_labels": ["Idle", "10", "50", "100", "200"],
+    "datasets": [
+      {
+        "label": "Rust (Alpine)",
+        "data": [6.8, 950, 1053, 1062, 1059],
+        "color": "#DEA584"
+      },
+      {
+        "label": "Java (GraalVM)",
+        "data": [92.6, 1699, 1771, 1811, 1862],
+        "color": "#E76F00"
+      }
+    ]
+  },
+  "cold_start_comparison": {
+    "title": "Cold Start Time (ms)",
+    "type": "bar",
+    "labels": ["Rust (Alpine)", "Java (GraalVM)"],
+    "data": [371, 322],
+    "colors": ["#DEA584", "#E76F00"]
+  },
+  "build_time_comparison": {
+    "title": "Build Time (ms)",
+    "type": "bar",
+    "labels": ["Rust (Alpine)", "Java (GraalVM)"],
+    "data": [181, 2218],
+    "colors": ["#DEA584", "#E76F00"]
+  },
+  "binary_size_comparison": {
+    "title": "Artifact Size (KB)",
+    "type": "bar",
+    "labels": ["Rust Binary", "Java JAR", "Java + Lib"],
+    "data": [1316, 19, 5016],
+    "colors": ["#DEA584", "#E76F00", "#E76F00"]
+  },
+  "scaling_throughput": {
+    "title": "Throughput Scaling (req/s)",
+    "type": "line",
+    "x_labels": [10, 50, 100, 200],
+    "datasets": [
+      {
+        "label": "Rust",
+        "data": [115825, 164391, 168014, 164404]
+      },
+      {
+        "label": "Java",
+        "data": [62524, 70775, 63638, 65249]
+      }
+    ]
+  },
+  "scaling_latency_p99": {
+    "title": "P99 Latency Scaling (ms)",
+    "type": "line",
+    "x_labels": [10, 50, 100, 200],
+    "datasets": [
+      {
+        "label": "Rust",
+        "data": [19.14, 16.50, 13.02, 14.35]
+      },
+      {
+        "label": "Java",
+        "data": [8.16, 13.23, 36.20, 36.34]
+      }
+    ]
+  }
+}

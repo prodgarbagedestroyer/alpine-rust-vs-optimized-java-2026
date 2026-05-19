@@ -1,0 +1,48 @@
+{
+  "experiment_id": "alpine-rust-vs-optimized-java-2026",
+  "timestamp": "2026-05-19T15:18:00Z",
+  "tradeoffs": [
+    {
+      "axis_x": "Throughput (req/s)",
+      "axis_y": "Memory (MB)",
+      "description": "Higher throughput and lower memory is better (top-left quadrant)",
+      "points": [
+        {"target": "rust-alpine", "x": 168014, "y": 1062, "label": "Rust", "color": "#DEA584"},
+        {"target": "java-graalvm", "x": 70775, "y": 1862, "label": "Java", "color": "#E76F00"}
+      ]
+    },
+    {
+      "axis_x": "Build Time (ms)",
+      "axis_y": "Peak Throughput (req/s)",
+      "description": "Faster build and higher throughput is better (top-left quadrant)",
+      "points": [
+        {"target": "rust-alpine", "x": 181, "y": 168014, "label": "Rust", "color": "#DEA584"},
+        {"target": "java-graalvm", "x": 2218, "y": 70775, "label": "Java", "color": "#E76F00"}
+      ]
+    },
+    {
+      "axis_x": "Cold Start (ms)",
+      "axis_y": "Idle Memory (MB)",
+      "description": "Faster start and lower memory is better (bottom-left quadrant)",
+      "points": [
+        {"target": "rust-alpine", "x": 371, "y": 6.8, "label": "Rust", "color": "#DEA584"},
+        {"target": "java-graalvm", "x": 322, "y": 92.6, "label": "Java", "color": "#E76F00"}
+      ]
+    },
+    {
+      "axis_x": "Artifact Size (KB)",
+      "axis_y": "P99 Latency c100 (ms)",
+      "description": "Smaller artifact and lower latency is better (bottom-left quadrant)",
+      "points": [
+        {"target": "rust-alpine", "x": 1316, "y": 13.02, "label": "Rust", "color": "#DEA584"},
+        {"target": "java-graalvm", "x": 5016, "y": 36.20, "label": "Java", "color": "#E76F00"}
+      ]
+    }
+  ],
+  "pareto_frontier": {
+    "throughput_vs_memory": "rust-alpine",
+    "build_vs_throughput": "rust-alpine",
+    "cold_start_vs_memory": "rust-alpine",
+    "note": "Rust dominates on the Pareto frontier for all trade-off combinations except cold start vs latency where Java has a slight edge"
+  }
+}

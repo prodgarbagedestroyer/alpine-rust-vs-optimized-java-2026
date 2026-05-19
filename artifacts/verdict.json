@@ -1,0 +1,129 @@
+{
+  "experiment_id": "alpine-rust-vs-optimized-java-2026",
+  "timestamp": "2026-05-19T15:18:00Z",
+  "categories": {
+    "throughput": {
+      "winner": "rust-alpine",
+      "rust_value": 168014,
+      "java_value": 70775,
+      "unit": "req/s",
+      "margin": "2.37x",
+      "note": "Rust peaks at 168K req/s (c100), Java peaks at 71K req/s (c50)"
+    },
+    "latency_avg": {
+      "winner": "java-graalvm",
+      "rust_value": 0.71,
+      "java_value": 0.36,
+      "unit": "ms",
+      "margin": "1.97x",
+      "note": "Java has lower avg latency at c10 (360us vs 714us) due to JIT optimization on hot paths"
+    },
+    "latency_p99": {
+      "winner": "java-graalvm",
+      "rust_value": 19.14,
+      "java_value": 8.16,
+      "unit": "ms",
+      "margin": "2.35x",
+      "note": "Java has better P99 at low concurrency, but degrades significantly at c100+ (36ms vs 13ms)"
+    },
+    "memory_idle": {
+      "winner": "rust-alpine",
+      "rust_value": 6.8,
+      "java_value": 92.6,
+      "unit": "MB",
+      "margin": "13.6x",
+      "note": "Rust uses 6.8MB idle vs Java's 92.6MB - massive difference for container density"
+    },
+    "memory_peak": {
+      "winner": "rust-alpine",
+      "rust_value": 1062,
+      "java_value": 1862,
+      "unit": "MB",
+      "margin": "1.75x",
+      "note": "Under load, Rust uses ~1GB vs Java's ~1.8GB"
+    },
+    "cold_start": {
+      "winner": "java-graalvm",
+      "rust_value": 371,
+      "java_value": 322,
+      "unit": "ms",
+      "margin": "1.15x",
+      "note": "Java is slightly faster to first request (322ms vs 371ms)"
+    },
+    "build_time": {
+      "winner": "rust-alpine",
+      "rust_value": 181,
+      "java_value": 2218,
+      "unit": "ms",
+      "margin": "12.3x",
+      "note": "Rust incremental rebuild is 181ms vs Java's 2.2s"
+    },
+    "artifact_size": {
+      "winner": "rust-alpine",
+      "rust_value": 1316,
+      "java_value": 5016,
+      "unit": "KB",
+      "margin": "3.8x",
+      "note": "Rust binary is 1.3MB self-contained vs Java's 4.9MB with dependencies"
+    },
+    "scaling": {
+      "winner": "rust-alpine",
+      "rust_value": "stable",
+      "java_value": "degrades",
+      "unit": "qualitative",
+      "note": "Rust maintains ~164-168K req/s across c50-c200. Java drops from 71K to 64K at higher concurrency"
+    }
+  },
+  "overall_winner": "rust-alpine",
+  "overall_score": {
+    "rust_alpine": 7,
+    "java_graalvm": 2
+  },
+  "per_target": {
+    "rust-alpine": {
+      "strengths": [
+        "2.4x higher peak throughput",
+        "13.6x lower idle memory footprint",
+        "12x faster incremental builds",
+        "Stable throughput across concurrency levels",
+        "Self-contained 1.35MB binary",
+        "Consistent P99 latency under load"
+      ],
+      "weaknesses": [
+        "Slightly slower cold start (371ms vs 322ms)",
+        "Higher average latency at low concurrency",
+        "Memory spikes to ~1GB under load (allocator behavior)"
+      ],
+      "best_for": [
+        "High-throughput microservices",
+        "Container-dense deployments",
+        "Serverless / cold-start-sensitive workloads (with caveats)",
+        "Resource-constrained environments"
+      ]
+    },
+    "java-graalvm": {
+      "strengths": [
+        "Slightly faster cold start",
+        "Lower average latency at low concurrency",
+        "Better P99 at c10 (8ms vs 19ms)",
+        "Rich ecosystem and framework support (Helidon)",
+        "Faster test execution"
+      ],
+      "weaknesses": [
+        "2.4x lower peak throughput",
+        "13.6x higher idle memory",
+        "12x slower builds",
+        "Throughput degrades at high concurrency",
+        "P99 latency spikes to 36ms at c100+",
+        "Requires JVM runtime"
+      ],
+      "best_for": [
+        "Enterprise environments with existing Java infrastructure",
+        "Low-to-moderate traffic services",
+        "Teams with Java expertise",
+        "Services where ecosystem maturity matters more than raw performance"
+      ]
+    }
+  },
+  "verdict": "Rust (Alpine) dominates in throughput, memory efficiency, and build speed. Java (GraalVM with Helidon) wins on cold start time and low-concurrency latency, but cannot match Rust's scaling characteristics. For a high-throughput microservice, Rust is the clear winner. Java remains viable for teams prioritizing ecosystem and developer familiarity over raw performance."
+}

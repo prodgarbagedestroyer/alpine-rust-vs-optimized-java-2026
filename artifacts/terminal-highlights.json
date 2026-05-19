@@ -1,0 +1,76 @@
+{
+  "rust": [
+    {
+      "title": "Service startup",
+      "description": "Rust service starts instantly on Alpine Linux",
+      "output": "Starting Rust order service on 0.0.0.0:3001",
+      "type": "stdout",
+      "significance": "Shows minimal startup overhead - no JVM warmup needed"
+    },
+    {
+      "title": "Release build output",
+      "description": "Fast incremental release build with LTO",
+      "output": "warning: `order-service` (bin \"order-service\") generated 13 warnings\n    Finished `release` profile [optimized] target(s) in 0.11s",
+      "type": "stdout",
+      "significance": "181ms total build time with full optimization and stripping"
+    },
+    {
+      "title": "Test results",
+      "description": "All 10 tests pass",
+      "output": "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+      "type": "stdout",
+      "significance": "Full test suite completes in 100ms"
+    },
+    {
+      "title": "Binary size",
+      "description": "Stripped release binary",
+      "output": "-rwxr-xr-x  1348032 May 19 17:09 order-service",
+      "type": "ls",
+      "significance": "1.35MB binary - includes entire runtime, no JVM needed"
+    },
+    {
+      "title": "Benchmark peak throughput",
+      "description": "Maximum requests per second at concurrency 100",
+      "output": "Requests/sec: 168013.99\nTransfer/sec:     61.53MB",
+      "type": "wrk",
+      "significance": "Peak throughput: 168K req/s with sub-millisecond average latency"
+    }
+  ],
+  "java": [
+    {
+      "title": "Service startup",
+      "description": "Helidon SE startup with feature detection",
+      "output": "Helidon SE 4.2.0 features: [Config, Encoding, Media, Metrics, Registry, WebClient, WebServer]\nhttp://0.0.0.0:3002 bound for socket '@default'\nStarted all channels in 30 milliseconds. 232 milliseconds since JVM startup. Java 25.0.2",
+      "type": "stdout",
+      "significance": "JVM startup + Helidon init in 232ms, but RSS already at 92MB"
+    },
+    {
+      "title": "Maven build output",
+      "description": "Maven package with dependencies",
+      "output": "Tests run: 12, Failures: 0, Errors: 0, Skipped: 0\nBUILD SUCCESS\nTotal time:  1.196 s",
+      "type": "stdout",
+      "significance": "2.2s build time including dependency resolution and compilation"
+    },
+    {
+      "title": "Test results",
+      "description": "All 12 tests pass",
+      "output": "Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s",
+      "type": "stdout",
+      "significance": "Tests run faster than Rust (43ms vs 100ms) but JVM already warm"
+    },
+    {
+      "title": "Artifact size",
+      "description": "JAR plus dependency libraries",
+      "output": "order-service-1.0.0.jar: 19715 bytes\ntarget/lib/: 4888KB\ntotal: 5016KB (4.9MB)",
+      "type": "du",
+      "significance": "JAR is tiny but needs 4.8MB of Helidon dependencies"
+    },
+    {
+      "title": "Benchmark peak throughput",
+      "description": "Maximum requests per second at concurrency 50",
+      "output": "Requests/sec:  70774.80\nTransfer/sec:     28.15MB",
+      "type": "wrk",
+      "significance": "Peak throughput: 71K req/s - 2.4x lower than Rust"
+    }
+  ]
+}
